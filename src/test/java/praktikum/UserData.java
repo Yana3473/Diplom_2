@@ -1,5 +1,7 @@
 package praktikum;
 
+import com.github.javafaker.Faker;
+
 public class UserData {
     private final String email;
     private final String password;
@@ -12,9 +14,11 @@ public class UserData {
     }
 
     public static UserData random() {
-        int rnd = (int) (Math.random() * 1_000_000);
-        String email = "Yana" + rnd + "@mail.ru";
-        return new UserData(email, "password" + rnd, "Yana" + rnd);
+        Faker faker = new Faker();
+        String email = faker.internet().emailAddress();
+        String password = faker.internet().password(6, 12);
+        String name = faker.name().firstName();
+        return new UserData(email, password, name);
     }
 
     public String getEmail() { return email; }

@@ -5,6 +5,7 @@ import org.junit.After;
 import org.junit.Test;
 import praktikum.ApiClient;
 import praktikum.UserData;
+import com.github.javafaker.Faker;
 
 import static org.hamcrest.CoreMatchers.*;
 import static org.junit.Assert.*;
@@ -12,6 +13,7 @@ import static org.junit.Assert.*;
 public class LoginTests {
 
     private final ApiClient api = new ApiClient();
+    private final Faker faker = new Faker();
     private String accessTokenToCleanup = null;
 
     @After
@@ -41,7 +43,9 @@ public class LoginTests {
     // Логин с неверным логином и паролем
     @Test
     public void loginWrongCredentials() {
-        Response login = api.login("notyana@mail.ru", "wrongpass");
+        String fakeEmail = faker.internet().emailAddress();
+        String fakePassword = faker.internet().password(6, 10);
+        Response login = api.login(fakeEmail, fakePassword);
         // Если логин или пароль неверные, или нет одного из полей, вернётся код ответа 401 Unauthorized и сообщение "email or password are incorrect"
         assertEquals(401, login.statusCode());
         String message = login.jsonPath().getString("message");
